@@ -1,0 +1,24 @@
+name: Build M5Stick S3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PlatformIO
+        run: pip install -U platformio
+      - name: Build firmware
+        run: pio run
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: m5stick-s3-firmware
+          path: .pio/build/m5stick-s3/firmware.bin
